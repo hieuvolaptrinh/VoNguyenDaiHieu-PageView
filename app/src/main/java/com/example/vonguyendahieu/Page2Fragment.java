@@ -1,64 +1,57 @@
 package com.example.vonguyendahieu;
 
 import android.os.Bundle;
-
 import androidx.fragment.app.Fragment;
-
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import com.example.vonguyendahieu.Vetical.VerticalMovieAdapter;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link Page2Fragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class Page2Fragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private RecyclerView recyclerView;
+    private VerticalMovieAdapter adapter;
+    private List<Movie> movieList;
 
     public Page2Fragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment Page2Fragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static Page2Fragment newInstance(String param1, String param2) {
-        Page2Fragment fragment = new Page2Fragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_page2, container, false);
+        View view = inflater.inflate(R.layout.fragment_page2, container, false);
+
+        recyclerView = view.findViewById(R.id.recyclerViewVertical);
+
+        // Setup vertical RecyclerView
+        LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
+        recyclerView.setLayoutManager(layoutManager);
+
+        // Create movie list
+        movieList = createMovieList();
+
+        // Set adapter
+        adapter = new VerticalMovieAdapter(movieList);
+        recyclerView.setAdapter(adapter);
+
+        return view;
+    }
+
+    private List<Movie> createMovieList() {
+        List<Movie> movies = new ArrayList<>();
+        movies.add(new Movie("Bố Già", R.drawable.phim1,
+                "Phim hài hước về mối quan hệ cha con đầy cảm động, kể về người cha nghèo nuôi 3 con ăn học. Câu chuyện đầy nước mắt và tiếng cười.", 8.5));
+        movies.add(new Movie("Thám Tử Kiện", R.drawable.phim2,
+                "Phim trinh thám ly kỳ với nhiều tình tiết bất ngờ. Vụ án bí ẩn không lối thoát sẽ khiến bạn phải căng thẳng đến phút cuối.", 7.8));
+        movies.add(new Movie("Người Vợ Cuối Cùng", R.drawable.phim3,
+                "Câu chuyện tình yêu đầy bi kịch trong thời loạn lạc. Một người phụ nữ giữa cuộc đời đầy sóng gió và những lựa chọn khó khăn.", 8.2));
+        movies.add(new Movie("Lạc Trôi", R.drawable.phim4,
+                "Phim hoạt hình đầy cảm xúc về hành trình tìm về nhà của những chú vật cưng đáng yêu. Phù hợp cho cả gia đình.", 9.1));
+        return movies;
     }
 }

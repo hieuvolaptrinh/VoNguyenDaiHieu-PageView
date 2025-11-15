@@ -1,64 +1,58 @@
 package com.example.vonguyendahieu;
 
 import android.os.Bundle;
-
 import androidx.fragment.app.Fragment;
-
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import com.example.vonguyendahieu.Grid.GridMovieAdapter;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link Page3Fragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class Page3Fragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private RecyclerView recyclerView;
+    private GridMovieAdapter adapter;
+    private List<Movie> movieList;
 
     public Page3Fragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment Page3Fragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static Page3Fragment newInstance(String param1, String param2) {
-        Page3Fragment fragment = new Page3Fragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_page3, container, false);
+        View view = inflater.inflate(R.layout.fragment_page3, container, false);
+
+        recyclerView = view.findViewById(R.id.recyclerViewGrid);
+
+        // Setup grid RecyclerView with 2 columns
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(getContext(), 2);
+        recyclerView.setLayoutManager(gridLayoutManager);
+
+        // Create movie list
+        movieList = createMovieList();
+
+        // Set adapter
+        adapter = new GridMovieAdapter(movieList);
+        recyclerView.setAdapter(adapter);
+
+        return view;
+    }
+
+    private List<Movie> createMovieList() {
+        List<Movie> movies = new ArrayList<>();
+        // Add multiple movies for grid view
+        movies.add(new Movie("Bố Già", R.drawable.phim1, "Hài hước gia đình", 8.5));
+        movies.add(new Movie("Thám Tử Kiện", R.drawable.phim2, "Trinh thám kinh dị", 7.8));
+        movies.add(new Movie("Người Vợ Cuối Cùng", R.drawable.phim3, "Tâm lý tình cảm", 8.2));
+        movies.add(new Movie("Lạc Trôi", R.drawable.phim4, "Hoạt hình phiêu lưu", 9.1));
+        movies.add(new Movie("Bố Già", R.drawable.phim1, "Hài hước gia đình", 8.5));
+        movies.add(new Movie("Thám Tử Kiện", R.drawable.phim2, "Trinh thám kinh dị", 7.8));
+        movies.add(new Movie("Người Vợ Cuối Cùng", R.drawable.phim3, "Tâm lý tình cảm", 8.2));
+        movies.add(new Movie("Lạc Trôi", R.drawable.phim4, "Hoạt hình phiêu lưu", 9.1));
+        return movies;
     }
 }

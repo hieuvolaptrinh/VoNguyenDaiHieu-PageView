@@ -16,7 +16,7 @@ import com.example.vonguyendahieu.PageAdapter.PageAdapter;
 public class MainActivity extends AppCompatActivity {
     private ViewPager2 viewPager;
     private TabLayout tabLayout;
-    private final String[] tabTitles = {"Home", "Info", "More"};
+    private final String[] tabTitles = {"🎬 Đang Chiếu", "📺 Hot", "🎥 Tất Cả"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
